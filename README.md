@@ -1,33 +1,35 @@
-# Personal Budget & Expense Tracker — Week 3
+# SpendWise Dashboard Shell — Week 4
 
 ## Project overview
-This is the same Personal Budget & Expense Tracker started in Week 1 and extended in Week 2. Week 3 focuses on visual identity and CSS presentation. The project remains a static HTML/CSS application; no new HTML structure or JavaScript functionality was added for this design update.
+SpendWise is a responsive, static personal-finance dashboard shell built as the next stage of the Personal Budget & Expense Tracker. This week focuses on page structure and visual layout with CSS Grid and Flexbox. All figures and transactions are illustrative sample content; there is no JavaScript or live financial data.
 
-## Visual identity
-The interface uses a consistent navy, teal, white, and slate palette:
-- **Navy** establishes the main brand identity and is used for the page heading and table header.
-- **Teal** highlights the primary Add Expense action and focus states.
-- **White** provides clean surfaces for the content cards.
-- **Slate** is used for the page background, body text, borders, and supporting text.
+## Dashboard structure
+- **Sidebar/navigation:** Brand, workspace links, plan prompt, and account profile.
+- **Header:** Dashboard title, selected month, period control, and notification control.
+- **Summary cards:** Total balance, monthly income, and monthly expenses.
+- **Spending categories:** Six cards for Food & groceries, Transport, Rent & housing, Entertainment, Savings, and Utilities. Each card includes a sample amount, budget, progress indicator, and remaining amount.
+- **Recent activity:** Three illustrative transaction rows.
 
-Google Fonts are used throughout:
-- **Manrope** for the main page title and section headings.
-- **DM Sans** for body copy, labels, form controls, buttons, and table content.
+## Layout techniques
+- **CSS Grid** defines the overall two-column dashboard shell, the three-column summary area, and the category-card grid.
+- **Flexbox** arranges the sidebar navigation, header controls, summary-card content, category-card content, and transaction rows.
+- No absolute positioning is used for the page layout.
+
+## Theme and responsive behavior
+- The `:root` selector defines the brand, accent, surface, background, primary-text, secondary-text, border, status, and supporting palette tokens.
+- A `@media (max-width: 767px)` breakpoint changes the dashboard shell to a single-column layout and stacks the summary and category cards for narrow screens.
+- The dark theme is implemented inside `@media (prefers-color-scheme: dark)` by overriding only `:root` custom properties.
+- Category cards have hover and keyboard-focus micro-interactions using transform and box-shadow transitions of 200ms.
 
 ## Files
-- **index.html** — Existing page structure, expense form, five sample expense records, budgeting video, and collapsible usage instructions. The HTML structure and content were retained for Week 3.
-- **style.css** — Visual identity, Google Fonts import, color tokens, page-heading card, form styling, table styling, box-model spacing, responsive layout, and interaction states.
-- **README.md** — Project overview, visual design choices, and file descriptions.
+- **index.html** — Semantic dashboard structure and realistic static sample content.
+- **style.css** — Theme tokens, Grid and Flexbox layouts, responsive breakpoint, focus states, micro-interactions, and dark-theme variable overrides.
+- **README.md** — Project overview and explanation of the implementation.
 
-## Week 3 design work
-1. **Color palette:** Applied navy, teal, white, and slate consistently across the page.
-2. **Typography:** Paired Manrope headings with DM Sans interface and body text using Google Fonts.
-3. **Table and form:** Added consistent spacing, input sizing, borders, rounded corners, a strong table header, alternating row colors, row hover feedback, and a cohesive teal button.
-4. **CSS Box Model:** Used margin to separate sections, padding inside cards and controls, borders to define surfaces, and border-radius to create three distinct primary cards: page heading, Add Expense form, and Expense Table.
-5. **Responsive design:** Adjusted card spacing, logo size, table scrolling, and button width for smaller screens.
+## Run and verify
+Open `index.html` in a browser. To verify the mobile layout, open browser DevTools, enable the Device Toolbar, and set the viewport below 768px (for example, 390px wide). The page should show a single-column shell with stacked summary and category cards.
 
-## Run the project
-Open `index.html` in a browser. An internet connection is required for the Google Fonts, remote logo image, and embedded YouTube video.
+To verify the dark theme, enable the operating system/browser preference for dark color scheme. The stylesheet uses `prefers-color-scheme: dark`.
 
-## Functionality scope
-The Add Expense button remains a visual control only. Adding, storing, or calculating expenses is outside this week's CSS-only scope and will be handled in a later project stage.
+## Scope
+This is a visual dashboard shell only. Navigation links are section anchors and the period/notification controls are visual placeholders. No transaction management, calculations, persistence, authentication, or backend integration is implemented.
