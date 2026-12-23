@@ -287,3 +287,32 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+/* Week 6 interactive dashboard */
+.workspace-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.9fr);gap:17px;margin-top:23px;align-items:start}
+.form-panel{min-width:0;padding:20px;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-card)}
+.expense-form{display:flex;flex-direction:column;gap:9px;margin-top:15px}
+.expense-form label{color:var(--text-primary);font-size:.72rem;font-weight:700}
+.expense-form input,.expense-form select{width:100%;min-height:42px;padding:9px 11px;color:var(--text-primary);background:var(--surface);border:1px solid var(--border);border-radius:8px;font:inherit;font-size:.78rem}
+.expense-form input:focus,.expense-form select:focus{outline:2px solid var(--accent);outline-offset:2px}
+.form-two-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-two-columns>div{display:flex;flex-direction:column;gap:9px;min-width:0}
+.primary-button,.secondary-button{min-height:42px;margin-top:5px;padding:0 15px;border:0;border-radius:8px;font:inherit;font-size:.78rem;font-weight:700;transition:filter 180ms ease,transform 180ms ease}
+.primary-button{color:#fff;background:var(--brand)}
+.secondary-button{color:var(--brand);background:var(--accent-soft)}
+.primary-button:hover,.secondary-button:hover{filter:brightness(.95);transform:translateY(-1px)}
+.form-message{min-height:18px;margin:0;color:var(--positive);font-size:.7rem}
+.form-message.error{color:var(--negative)}
+.budget-tip{margin-top:14px;padding:13px;background:var(--surface-muted);border-radius:9px}
+.budget-tip strong{font-size:.75rem}
+.budget-tip p{margin:4px 0 0;color:var(--text-secondary);font-size:.7rem}
+.category-card .category-footer{align-items:center}
+.category-card .progress-fill{transition:width 200ms ease}
+.category-card .remaining.over-limit{color:var(--negative)}
+.activity-row{gap:10px}
+.activity-delete{padding:6px 9px;color:var(--negative);background:transparent;border:1px solid var(--border);border-radius:7px;font-size:.68rem;font-weight:700}
+.activity-delete:hover{background:var(--surface-muted)}
+.empty-state{padding:20px 0;color:var(--text-secondary);font-size:.78rem;text-align:center}
+.demo-note{padding-bottom:8px}
+@media(max-width:1024px){.workspace-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:767px){.workspace-grid{grid-template-columns:1fr}.form-two-columns{grid-template-columns:1fr 1fr}.activity-row{flex-wrap:wrap;padding:9px 0}.activity-delete{margin-left:auto}}
+@media(max-width:420px){.form-two-columns{grid-template-columns:1fr}.activity-value{font-size:.7rem}}
