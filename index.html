@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple personal budget and expense tracker.">
+  <title>My Budget Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="page-header">
+    <div class="container">
+      <p class="eyebrow">PERSONAL FINANCE</p>
+      <h1>My Budget Tracker</h1>
+      <p class="intro">Track your income and expenses in one place.</p>
+    </div>
+  </header>
+  <main class="container">
+    <section class="panel add-expense" id="add-expense" aria-labelledby="add-expense-title">
+      <h2 id="add-expense-title">Add Expense</h2>
+      <p class="section-description">Enter the details of a new expense below.</p>
+      <form>
+        <div class="form-group">
+          <label for="expense-name">Expense name</label>
+          <input type="text" id="expense-name" name="expense-name" placeholder="e.g. Groceries">
+        </div>
+        <div class="form-group">
+          <label for="expense-amount">Amount</label>
+          <input type="number" id="expense-amount" name="expense-amount" min="0" step="0.01" placeholder="e.g. 1500">
+        </div>
+        <div class="form-group">
+          <label for="expense-category">Category</label>
+          <select id="expense-category" name="expense-category">
+            <option value="">Select a category</option>
+            <option value="food">Food</option>
+            <option value="transport">Transport</option>
+            <option value="housing">Housing</option>
+            <option value="utilities">Utilities</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+      </form>
+    </section>
+    <section class="panel expenses-panel" id="your-expenses" aria-labelledby="expenses-title">
+      <h2 id="expenses-title">Your Expenses</h2>
+      <p class="empty-state">No expenses yet. Your expenses will appear here.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><p>Personal Budget &amp; Expense Tracker</p></footer>
+</body>
+</html>
