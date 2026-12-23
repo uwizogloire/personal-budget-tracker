@@ -12,15 +12,28 @@ body {
 }
 
 .container {
-  width: min(100% - 32px, 760px);
+  width: min(100% - 32px, 900px);
   margin: 0 auto;
 }
 
 /* Page heading */
 .page-header {
-  padding: 48px 0 40px;
+  padding: 38px 0;
   color: #ffffff;
   background-color: #1e3a8a;
+}
+
+.brand-heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.site-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  flex-shrink: 0;
 }
 
 .eyebrow {
@@ -89,24 +102,97 @@ select {
   font: inherit;
 }
 
+input:not([type="submit"]) {
+  background-color: #fbfdff;
+}
+
 input:focus,
 select:focus {
   border-color: #2563eb;
   outline: 3px solid rgba(37, 99, 235, 0.15);
 }
 
-/* Expenses placeholder */
-#your-expenses {
+.add-expense > form {
+  margin-top: 18px;
+}
+
+.add-button {
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 7px;
+  color: #ffffff;
+  background-color: #1e40af;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.add-button:hover {
+  background-color: #1d4ed8;
+}
+
+/* Expense table */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.expenses-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.expenses-table th,
+.expenses-table td {
+  padding: 13px 15px;
+  border: 1px solid #dbe3ef;
+}
+
+.expenses-table thead {
+  color: #ffffff;
+  background-color: #1e3a8a;
+}
+
+.expenses-table tbody td {
+  color: #334155;
+}
+
+.expenses-table tr:nth-child(even) {
   background-color: #eff6ff;
 }
 
-.empty-state {
-  margin: 18px 0 0;
-  padding: 22px;
-  border: 1px dashed #93c5fd;
-  border-radius: 8px;
-  color: #475569;
-  text-align: center;
+.expenses-table tbody tr:hover {
+  background-color: #dbeafe;
+}
+
+/* Multimedia and usage guide */
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 9px;
+}
+
+.video-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.usage-guide summary {
+  color: #1e3a8a;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.usage-guide ol {
+  padding-left: 22px;
+}
+
+.usage-guide p {
+  color: #64748b;
 }
 
 /* Footer */
@@ -123,7 +209,17 @@ select:focus {
 
 @media (max-width: 520px) {
   .page-header {
-    padding: 36px 0 30px;
+    padding: 30px 0;
+  }
+
+  .brand-heading {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .site-logo {
+    width: 48px;
+    height: 48px;
   }
 
   .panel {
